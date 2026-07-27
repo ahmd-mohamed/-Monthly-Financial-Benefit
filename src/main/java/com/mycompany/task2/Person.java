@@ -4,7 +4,7 @@ import Categories.*;
 
 import java.time.LocalDate;
 
-public abstract class Person implements Category {
+public abstract class Person  {
 
     private String nationalId;
     private String name;

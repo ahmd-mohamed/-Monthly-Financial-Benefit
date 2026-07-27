@@ -1,9 +1,11 @@
 package com.mycompany.task2;
 
-public class OldPerson extends Person {
-    public boolean validateJob(Job job) {
-        return true;
-    }
+import Categories.GeneralCategory;
+
+public class OldPerson extends Person implements GeneralCategory {
+//    public boolean validateJob(Job job) {
+//        return true;
+//    }
 
 
     public String validation() {

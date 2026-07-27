@@ -1,8 +1,13 @@
 package com.mycompany.task2;
+
+import Categories.GeneralCategory;
+import Categories.JobCategory;
+
 import java.util.ArrayList;
-public class YoungPerson extends Person {
-   private ArrayList <Job> jobs1 = new ArrayList<>();
-    private ArrayList <Job> jobs2 = new ArrayList<>();
+
+public class YoungPerson extends Person implements GeneralCategory , JobCategory {
+    private ArrayList<Job> jobs1 = new ArrayList<>();
+    private ArrayList<Job> jobs2 = new ArrayList<>();
 
     public YoungPerson(String number, String ahmed) {
         super(number, ahmed);
@@ -15,6 +20,7 @@ public class YoungPerson extends Person {
     public void setJobs2(ArrayList<Job> jobs2) {
         this.jobs2 = jobs2;
     }
+
     public YoungPerson(String nationalId, String name, Job job) {
         super(nationalId, name, job);
     }
@@ -57,27 +63,24 @@ public class YoungPerson extends Person {
         }
     }
 
-public String validation2() {
-    if (validateJob(getJob())) {
-        return "invalid job";
+    public String validation2() {
+        if (validateJob(getJob())) {
+            return "invalid job";
+        }
+        return "";
     }
-    return "";
-}
 
     @Override
-    public double calculateBenefit (double baseAmount, int month)
-    {
+    public double calculateBenefit(double baseAmount, int month) {
 
         String category = validation();
-        if (category.equals("young1"))
-        {
-            if(validateJob(getJob())){
+        if (category.equals("young1")) {
+            if (validateJob(getJob())) {
 
                 baseAmount += getJob().getJobAmount();
             }
 
-            if(month==1)
-            {
+            if (month == 1) {
                 return baseAmount * 1.05;
             }
 
@@ -89,9 +92,7 @@ public String validation2() {
         }
 
 
-
-        if(category.equals("young2"))
-        {
+        if (category.equals("young2")) {
 
             if (validateJob(getJob())) {
 
@@ -101,13 +102,12 @@ public String validation2() {
         return 0;
     }
 
-public  ArrayList <Job> getAllJobs()
-{
-    ArrayList <Job> allJobs = new ArrayList<>();
-    allJobs.addAll(jobs1);
-    allJobs.addAll(jobs2);
-    return allJobs;
-}
+    public ArrayList<Job> getAllJobs() {
+        ArrayList<Job> allJobs = new ArrayList<>();
+        allJobs.addAll(jobs1);
+        allJobs.addAll(jobs2);
+        return allJobs;
+    }
 }
 /*Category 2 – Young
 Sub-Category 1
