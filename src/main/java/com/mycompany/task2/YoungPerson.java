@@ -13,6 +13,10 @@ public class YoungPerson extends Person implements GeneralCategory , JobCategory
         super(number, ahmed);
     }
 
+    public YoungPerson() {
+
+    }
+
     public ArrayList<Job> getJobs2() {
         return jobs2;
     }

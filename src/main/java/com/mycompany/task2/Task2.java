@@ -3,6 +3,7 @@ package com.mycompany.task2;
 
 
 import Categories.Category;
+import Categories.GeneralCategory;
 import org.w3c.dom.ls.LSOutput;
 
 import java.sql.SQLOutput;
@@ -73,6 +74,8 @@ public class Task2 {
 //        if(!y.validateJob(job3)){
 //     System.out.println("invalid job");}
         System.out.println(y.calculateBenefit(2000, 1));
+        GeneralCategory p1 = new OldPerson();
+        GeneralCategory p2 = new YoungPerson();
 
     }
 }

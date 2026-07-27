@@ -3,6 +3,9 @@ package com.mycompany.task2;
 import Categories.GeneralCategory;
 
 public class OldPerson extends Person implements GeneralCategory {
+    public OldPerson() {
+
+    }
 //    public boolean validateJob(Job job) {
 //        return true;
 //    }
