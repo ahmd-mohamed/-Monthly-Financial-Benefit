@@ -2,19 +2,38 @@ package com.mycompany.task2;
 
 import Categories.GeneralCategory;
 import Categories.JobCategory;
-
 import java.util.ArrayList;
 
-public class YoungPerson extends Person implements GeneralCategory , JobCategory {
+public class YoungPerson extends Person implements GeneralCategory, JobCategory {
     private ArrayList<Job> jobs1 = new ArrayList<>();
     private ArrayList<Job> jobs2 = new ArrayList<>();
 
-    public YoungPerson(String number, String ahmed) {
-        super(number, ahmed);
+    // Constructors
+    public YoungPerson() {
+        super();
     }
 
-    public YoungPerson() {
+    public YoungPerson(String nationalId, String name) {
+        super(nationalId, name);
+    }
 
+    public YoungPerson(String nationalId, String name, Job job) {
+        super(nationalId, name, job);
+    }
+
+    public YoungPerson(String nationalId, String name, Job job, ArrayList<Job> jobs1, ArrayList<Job> jobs2) {
+        super(nationalId, name, job);
+        setJobs1(jobs1);
+        setJobs2(jobs2);
+    }
+
+
+    public ArrayList<Job> getJobs1() {
+        return jobs1;
+    }
+
+    public void setJobs1(ArrayList<Job> jobs1) {
+        this.jobs1 = (jobs1 != null) ? jobs1 : new ArrayList<>();
     }
 
     public ArrayList<Job> getJobs2() {
@@ -22,53 +41,36 @@ public class YoungPerson extends Person implements GeneralCategory , JobCategory
     }
 
     public void setJobs2(ArrayList<Job> jobs2) {
-        this.jobs2 = jobs2;
+        this.jobs2 = (jobs2 != null) ? jobs2 : new ArrayList<>();
     }
 
-    public YoungPerson(String nationalId, String name, Job job) {
-        super(nationalId, name, job);
-    }
-
-    public ArrayList<Job> getJobs1() {
-        return jobs1;
-    }
-
-    public void setJobs1(ArrayList<Job> jobs1) {
-        this.jobs1 = jobs1;
+    // Validation Methods
+    public String validation() {
+        String cat = getCategory(getBirthYear());
+        if ("young1".equals(cat) || "young2".equals(cat)) {
+            return cat;
+        }
+        return "invalid";
     }
 
     @Override
     public boolean validateJob(Job job) {
-        String category = validation();
-        if (category.equals("young1")) {
 
-            return jobs1.contains(job);
+        if (job == null) {
+            return false;
         }
-        if (category.equals("young2")) {
+
+        String category = validation();
+        if ("young1".equals(category)) {
+            return jobs1.contains(job);
+        } else if ("young2".equals(category)) {
             return jobs2.contains(job);
         }
         return false;
     }
 
-
-    public YoungPerson(String nationalId, String name, Job job, ArrayList<Job> jobs1, ArrayList<Job> jobs2) {
-
-        this.jobs1 = jobs1;
-
-
-    }
-
-    public String validation() {
-        if (!getCategory(getBirthYear()).equals("young1") && !getCategory(getBirthYear()).equals("young2")) {
-
-            return "invalid";
-        } else {
-            return getCategory(getBirthYear());
-        }
-    }
-
     public String validation2() {
-        if (validateJob(getJob())) {
+        if (!validateJob(getJob())) {
             return "invalid job";
         }
         return "";
@@ -76,57 +78,36 @@ public class YoungPerson extends Person implements GeneralCategory , JobCategory
 
     @Override
     public double calculateBenefit(double baseAmount, int month) {
+        // Exception Guard 2: Month Range Validation
+        if (month <= 0 || month > 12) {
+            throw new IllegalArgumentException("Invalid month: Month must be between 1 and 12, but received: " + month);
+        }
 
         String category = validation();
-        if (category.equals("young1")) {
-            if (validateJob(getJob())) {
+        Job currentJob = getJob();
 
-                baseAmount += getJob().getJobAmount();
+        if ("young1".equals(category)) {
+            // Exception Guard 3: Safe Job Null Check قبل استدعاء getJobAmount()
+            if (currentJob != null && validateJob(currentJob)) {
+                baseAmount += currentJob.getJobAmount();
             }
-
-            if (month == 1) {
-                return baseAmount * 1.05;
-            }
-
-
-//            else{
-//            return baseAmount+ getJob().getJobAmount();}
-//
-//            }
+            return (month == 1) ? baseAmount * 1.05 : baseAmount;
         }
 
-
-        if (category.equals("young2")) {
-
-            if (validateJob(getJob())) {
-
-                return getJob().getJobAmount();
+        if ("young2".equals(category)) {
+            // Exception Guard 4: Safe Job Null Check
+            if (currentJob != null && validateJob(currentJob)) {
+                return currentJob.getJobAmount();
             }
+            return 0;
         }
+
         return 0;
     }
 
     public ArrayList<Job> getAllJobs() {
-        ArrayList<Job> allJobs = new ArrayList<>();
-        allJobs.addAll(jobs1);
+        ArrayList<Job> allJobs = new ArrayList<>(jobs1);
         allJobs.addAll(jobs2);
         return allJobs;
     }
 }
-/*Category 2 – Young
-Sub-Category 1
-Birth Year: 1996 – 2002
- First Month → Apply 5% increase.
- This sub-category has its own predefined list of allowed jobs.
- If the person selects one of the allowed jobs, the configured business rules for this subcategory are applied.
- If the selected job is removed, the person returns to the normal calculation.
-Sub-Category 2
-2002-Yesterday
- This sub-category has a different predefined list of jobs from Sub-Category 1.
- The monthly financial amount is calculated based on the selected job.
- Each job has its own configured monthly amount.
- If the selected job is removed, the job-based amount is no longer applied.
-Job Validation
- Every sub-category has its own independent list of allowed jobs.
- A person can only select a job that belongs to the list assigned to their sub-category.
- Different sub-categories may have completely different job lists*/

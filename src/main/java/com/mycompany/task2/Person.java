@@ -1,10 +1,9 @@
 package com.mycompany.task2;
 
 import Categories.*;
-
 import java.time.LocalDate;
 
-public abstract class Person  {
+public abstract class Person {
 
     private String nationalId;
     private String name;
@@ -32,9 +31,7 @@ public abstract class Person  {
     }
 
     public void setNationalId(String nationalId) {
-
         this.nationalId = nationalId;
-
         this.birthYear = extractBirthYear();
     }
 
@@ -59,64 +56,39 @@ public abstract class Person  {
     }
 
     public int getAge() {
+        if (birthYear <= 0) return 0;
         return LocalDate.now().getYear() - birthYear;
     }
 
     private int extractBirthYear() {
-        int year = 0;
 
-        if (nationalId.charAt(0) == '2') {
-            year = 1900;
-        } else if (nationalId.charAt(0) == '3') {
-            year = 2000;
+        if (nationalId == null || nationalId.length() != 14
+                || (nationalId.charAt(0) != '2' && nationalId.charAt(0) != '3')) {
+            System.out.println("invalid national id");
+            return 0;
         }
 
-        year += Integer.parseInt(nationalId.substring(1, 3));
-
-        return year;
+        try {
+            int year = (nationalId.charAt(0) == '2') ? 1900 : 2000;
+            year += Integer.parseInt(nationalId.substring(1, 3));
+            return year;
+        } catch (NumberFormatException e) {
+            System.out.println("invalid national id");
+            return 0;
+        }
     }
 
     public String getCategory(int birthYear) {
-        if(1930<=birthYear&&birthYear<1950) {
+        if (birthYear >= 1930 && birthYear <= 1950) {
             return "old1";
-        }
-        else if(1960<=birthYear&&birthYear<1970) {
+        } else if (birthYear >= 1960 && birthYear <= 1970) {
             return "old2";
-        } else if (1996<=birthYear&&birthYear<2002) {
+        } else if (birthYear >= 1996 && birthYear < 2002) {
             return "young1";
+        } else if (birthYear >= 2002) {
+            return "young2";
+        } else {
+            return "invalid";
         }
-          else if (birthYear>=2002) {
-              return "young2";
-        }
-          else {
-              return "invalid";
-        }
-        }
-
     }
-
-
-/*Category 1 – Old
-Sub-Category 1
-Birth Year: 1930 – 1950
- First Month → Receive the base monthly amount.
- Second Month → Apply 20% increase.
- Third Month → Apply 35% increase.
- From the Fourth Month onwards → Return to the base amount.
-Sub-Category 2
-Birth Year: 1960 – 1970
- First Month → Apply 20% increase.
- Remaining Months → Receive the base amount.
-Category 2 – Young
-Sub-Category 1
-Birth Year: 1996 – 2002
- First Month → Apply 5% increase.
- This sub-category has its own predefined list of allowed jobs.
- If the person selects one of the allowed jobs, the configured business rules for this subcategory are applied.
- If the selected job is removed, the person returns to the normal calculation.
-Sub-Category 2
-2002-Yesterday
- This sub-category has a different predefined list of jobs from Sub-Category 1.
- The monthly financial amount is calculated based on the selected job.
- Each job has its own configured monthly amount.
- If the selected job is removed, the job-based amount is no longer applied. */
+}

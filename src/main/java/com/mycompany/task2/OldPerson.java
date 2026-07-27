@@ -3,81 +3,65 @@ package com.mycompany.task2;
 import Categories.GeneralCategory;
 
 public class OldPerson extends Person implements GeneralCategory {
+
+    // Constructors
     public OldPerson() {
-
-    }
-//    public boolean validateJob(Job job) {
-//        return true;
-//    }
-
-
-    public String validation() {
-        if (!getCategory(getBirthYear()).equals("old1") && !getCategory(getBirthYear()).equals("old2")) {
-
-            return "invalid category ";
-        } else {
-            return getCategory(getBirthYear());
-        }
+        super();
     }
 
     public OldPerson(String nationalId, String name) {
         super(nationalId, name);
     }
 
+    public OldPerson(String nationalId, String name, Job job) {
+        super(nationalId, name, job);
+    }
+
+    // Validation Method
+    public String validation() {
+        String cat = getCategory(getBirthYear());
+        if ("old1".equals(cat) || "old2".equals(cat)) {
+            return cat;
+        }
+        return "invalid category";
+    }
+
     @Override
     public double calculateBenefit(double baseAmount, int month) {
+        // Exception Guard: Month Validation (1 to 12)
+        if (month <= 0 || month > 12) {
+            throw new IllegalArgumentException("Invalid month: Month must be between 1 and 12, but received: " + month);
+        }
 
         String category = validation();
-        if (category.equals("old1")) {
-            if (month == 1) {
-                return baseAmount;
-            }
-            if (month == 2) {
-                return baseAmount * 1.2;
-            }
-            if (month == 3) {
-                return baseAmount * 1.35;
-            } else {
-                return baseAmount;
+
+        // Sub-Category 1 (Birth Year: 1930 – 1950)
+        if ("old1".equals(category)) {
+            switch (month) {
+                case 1:
+                    return baseAmount;
+                case 2:
+                    return baseAmount * 1.20; // 20% increase
+                case 3:
+                    return baseAmount * 1.35; // 35% increase
+                default:
+                    return baseAmount;        // 4th month onwards
             }
         }
-        if (category.equals("old2")) {
+
+        // Sub-Category 2 (Birth Year: 1960 – 1970)
+        if ("old2".equals(category)) {
             if (month == 1) {
-                return baseAmount * 1.2;
+                return baseAmount * 1.20;     // 20% increase for 1st month
             }
-            return baseAmount;
+            return baseAmount;                // Remaining months
         }
+
         return 0;
-
-
     }
 
     @Override
     public String toString() {
-        return "OldPerson{}";
+        return "OldPerson{name='" + getName() + "', nationalId='" + getNationalId() + "'}";
     }
 }
-/*Category 1 – Old
-Sub-Category 1
-Birth Year: 1930 – 1950
- First Month → Receive the base monthly amount.
- Second Month → Apply 20% increase.
- Third Month → Apply 35% increase.
- From the Fourth Month onwards → Return to the base amount.
-Sub-Category 2
-Birth Year: 1960 – 1970
- First Month → Apply 20% increase.
- Remaining Months → Receive the base amount.
-Category 2 – Young
-Sub-Category 1
-Birth Year: 1996 – 2002
- First Month → Apply 5% increase.
- This sub-category has its own predefined list of allowed jobs.
- If the person selects one of the allowed jobs, the configured business rules for this subcategory are applied.
- If the selected job is removed, the person returns to the normal calculation.
-Sub-Category 2
-2002-Yesterday
- This sub-category has a different predefined list of jobs from Sub-Category 1.
- The monthly financial amount is calculated based on the selected job.
- Each job has its own configured monthly amount.
- If the selected job is removed, the job-based amount is no longer applied. */
